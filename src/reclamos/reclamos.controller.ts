@@ -8,7 +8,10 @@ import { UpdateReclamoCommandDto } from './dto/update-reclamo.dto';
 import { ReviewResolutionDto } from './dto/review-resolution.dto';
 import { RequestNewVisitDto } from './dto/request-new-visit.dto';
 import { CloseReclamoDto } from './dto/close-reclamo.dto';
-import { PublicTrackingDto } from './dto/public-tracking.dto';
+import {
+  PublicTrackingDto,
+  WhatsappTrackingDto,
+} from './dto/public-tracking.dto';
 import { CitizenResponseDto } from './dto/citizen-response.dto';
 import { ReopenReclamoDto } from './dto/reopen-reclamo.dto';
 import { CitizenReopenDto } from './dto/citizen-reopen.dto';
@@ -53,6 +56,11 @@ export class ReclamosController {
   @MessagePattern('reclamos.public-tracking')
   publicTracking(@Payload() payload: PublicTrackingDto) {
     return this.reclamosService.publicTracking(payload);
+  }
+
+  @MessagePattern('reclamos.whatsapp-tracking')
+  whatsappTracking(@Payload() payload: WhatsappTrackingDto) {
+    return this.reclamosService.whatsappTracking(payload);
   }
 
   @MessagePattern('reclamos.citizen.response')

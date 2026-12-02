@@ -21,7 +21,10 @@ import { UpdateReclamoDto } from './dto/update-reclamo.dto';
 import { ReviewResolutionDto } from './dto/review-resolution.dto';
 import { RequestNewVisitDto } from './dto/request-new-visit.dto';
 import { CloseReclamoDto } from './dto/close-reclamo.dto';
-import { PublicTrackingDto } from './dto/public-tracking.dto';
+import {
+  PublicTrackingDto,
+  WhatsappTrackingDto,
+} from './dto/public-tracking.dto';
 import { CitizenResponseDto } from './dto/citizen-response.dto';
 import { ReopenReclamoDto } from './dto/reopen-reclamo.dto';
 import { CitizenReopenDto } from './dto/citizen-reopen.dto';
@@ -329,11 +332,25 @@ export class ReclamosService {
         ]
       : [{ contactKey: { endsWith: `:${normalizedContact}` } }];
 
-    const reclamo = await this.prisma.reclamo.findFirst({
-      where: {
-        codigoSeguimiento: payload.codigoSeguimiento,
-        OR: contactMatches,
+    return this.findPublicTracking({
+      codigoSeguimiento: payload.codigoSeguimiento,
+      OR: contactMatches,
+    });
+  }
+
+  async whatsappTracking(payload: WhatsappTrackingDto) {
+    const phone = payload.contactKey.slice('whatsapp:phone:'.length);
+    return this.findPublicTracking({
+      codigoSeguimiento: payload.codigoSeguimiento.toUpperCase(),
+      contactKey: {
+        in: [payload.contactKey, `web:phone:${phone}`],
       },
+    });
+  }
+
+  private async findPublicTracking(where: Prisma.ReclamoWhereInput) {
+    const reclamo = await this.prisma.reclamo.findFirst({
+      where,
       select: {
         codigoSeguimiento: true,
         estado: true,

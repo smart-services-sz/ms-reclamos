@@ -31,6 +31,10 @@
 $ npm install
 ```
 
+## Consulta publica de reclamos
+
+El topico interno `reclamos.whatsapp-tracking` recibe un `codigoSeguimiento` y el `contactKey` canonico `whatsapp:phone:<numero>` derivado por gateway del webhook firmado. Busca un reclamo con ese codigo y el mismo numero registrado, tanto por WhatsApp como por el formulario web con telefono. Solo devuelve el codigo, estado, categoria y fecha de ultima actualizacion. La consulta web conserva su topico `reclamos.public-tracking`.
+
 ## Compile and run the project
 
 ```bash
